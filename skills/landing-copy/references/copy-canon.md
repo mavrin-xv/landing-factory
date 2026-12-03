@@ -1,5 +1,7 @@
 # Copy canon
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo. The word lists and limits `copy_lint.py` enforces are a slot: `templates/canon.example.json` (`--config`).
+
 How to write the words of a one-offer landing page. The examples use Northwind Roasters, an invented
 coffee subscription.
 

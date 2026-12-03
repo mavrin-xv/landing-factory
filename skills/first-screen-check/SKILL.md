@@ -8,6 +8,8 @@ description: Checks what a phone visitor sees before scrolling. It opens the pag
 Most paid traffic lands on a phone and decides in the first screen. This check looks only at that
 window, plus the trust faults a buyer notices anywhere, and says which one thing to fix first.
 
+Paths: `scripts/`, `references/` and `templates/` in this file are inside this skill's folder (for example `~/.claude/skills/first-screen-check/scripts/`). In a plugin install or a plain clone, `templates/` is at the repo root, two folders up. `docs/` stays in the cloned repo; it is not installed. Run commands from the owner's project folder with the skill's full script path; `index.html`, `facts.md` and the JSON files are the owner's copies there.
+
 ## Inputs
 
 - The page: a URL or a local `.html` file (served on 127.0.0.1 for the check).
@@ -21,7 +23,8 @@ window, plus the trust faults a buyer notices anywhere, and says which one thing
    Without Playwright, add `--static` (no screenshot, no overlay or weight checks).
 2. **Look at `first-screen.png`.** The script reads the DOM; the screenshot shows what a person sees.
 3. **Judge the proof.** The script lists candidates. Decide if they are real, sourced and visible
-   enough. No candidates on a cold page is a fix.
+   enough. No candidates on a cold page is a fix. The candidate finder knows English words (reviews,
+   ratings, customers, stars); on a page in another language, look for the proof yourself.
 4. **Fix the Fix-first item**, run again, repeat until no FAIL and no trust fault.
 5. **Write the result** into the round report, with the proof judgement.
 

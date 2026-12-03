@@ -1,5 +1,7 @@
 # The copy gate
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+
 Seven dimensions, each scored 1 to 10 by a reader who did not write the copy (a second agent, a
 colleague, the owner). `scripts/copy_score.py` applies the pass rules.
 

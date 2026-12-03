@@ -8,6 +8,8 @@ description: Writes and checks the words of a one-offer landing page. It turns t
 Write the page so a stranger understands the offer in five seconds and believes it by the offer
 block. Every claim comes from the facts file; nothing is invented to fill a block.
 
+Paths: `scripts/`, `references/` and `templates/` in this file are inside this skill's folder (for example `~/.claude/skills/landing-copy/scripts/`). In a plugin install or a plain clone, `templates/` is at the repo root, two folders up. `docs/` stays in the cloned repo; it is not installed. Run commands from the owner's project folder with the skill's full script path; `index.html`, `facts.md` and the JSON files are the owner's copies there.
+
 ## Inputs
 
 - The brief and `architecture.md` (page job, sections, heading skeleton).
@@ -18,7 +20,9 @@ block. Every claim comes from the facts file; nothing is invented to fill a bloc
 ## Steps
 
 1. **Map the value logic.** Dream outcome, likelihood, time, effort: write where each shows on the page.
-   Canon: `references/copy-canon.md`.
+   Canon: `references/copy-canon.md`. The shipped canon and the word lists in `copy_lint.py` are an
+   example: pass `--config canon.json` (start from `templates/canon.example.json`) for your own lists
+   and limits, and see `docs/build-your-own-canon.md` in the cloned pack repo.
 2. **Write the heading skeleton first.** H1 to H3 only, in skeptic order. Read it alone; it must sell.
 3. **Write the hero.** H1 with the buyer's result in 12 words or fewer; a sub with the outcome and the
    cost in 20 words or fewer; a CTA named by what it starts; the clicked promise in the first screen.

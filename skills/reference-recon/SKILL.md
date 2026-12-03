@@ -8,6 +8,8 @@ description: Reverses a reference landing page into what a build needs. It takes
 See what the reference does before deciding what to take. Most "make it like this" briefs are about
 the order of answers and the first screen, not the colors; recon makes that visible and writes it down.
 
+Paths: `scripts/`, `references/` and `templates/` in this file are inside this skill's folder (for example `~/.claude/skills/reference-recon/scripts/`). In a plugin install or a plain clone, `templates/` is at the repo root, two folders up. `docs/` stays in the cloned repo; it is not installed. Run commands from the owner's project folder with the skill's full script path; `index.html`, `facts.md` and the JSON files are the owner's copies there.
+
 ## Inputs
 
 - The reference: a URL, a saved `.html` file, or a folder with the page and its assets.
@@ -25,6 +27,10 @@ the order of answers and the first screen, not the colors; recon makes that visi
 3. **Write the reference map.** `python3 scripts/ref_map.py <out>/ref-recon.json --out reference-map.md`
    gives one row per block with a guessed job. Fill in the visual it carries, our block, keep, change
    or drop, and why. Template: `templates/reference-map.md`.
+   When the look itself is the point (your own brand, or 2 to 3 pages whose style you want),
+   `python3 scripts/recon_theme.py <out>/a-recon.json <out>/b-recon.json --out theme.json` turns the
+   measured tokens into a draft theme file for landing-design. Recipe: see
+   `docs/build-your-own-canon.md` in the cloned pack repo.
 4. **Decide the mode** and write it at the top of the map. On a reskin, list what must not be copied:
    logos, photos, illustrations, text, trademarks.
 5. **List the assets** each of our blocks needs and where each comes from, using the ladder in

@@ -1,5 +1,7 @@
 /* landing-factory page skeleton. Mobile first: base rules are the 390 layout, desktop is added at 820.
-   Change the tokens first; keep one accent and an off-black ink. Section classes match templates/page/index.html. */
+   Change the tokens first; keep one accent and an off-black ink. Section classes match templates/page/index.html.
+   The :root block is the theme: templates/theme.example.json holds the same values, and
+   skills/landing-design/scripts/apply_theme.py writes a theme file into it. */
 :root {
   --ink: #1f1a17;      /* off-black, never pure black */
   --paper: #f7f3ee;
@@ -10,15 +12,17 @@
   --radius: 14px;
   --display: Georgia, "Times New Roman", serif;
   --text: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --base: 1rem;        /* body text size */
+  --step: 4px;         /* spacing step: gaps and paddings are multiples of it */
 }
 * { box-sizing: border-box; margin: 0; }
-body { font-family: var(--text); color: var(--ink); background: var(--paper); line-height: 1.5; }
+body { font-family: var(--text); font-size: var(--base); color: var(--ink); background: var(--paper); line-height: 1.5; }
 h1, h2 { font-family: var(--display); font-weight: 600; line-height: 1.1; }
 h1 { font-size: 34px; }
 h2 { font-size: 27px; margin-bottom: 18px; }
-section { padding: 44px 16px; max-width: 1120px; margin: 0 auto; }
+section { padding: calc(var(--step) * 11) calc(var(--step) * 4); max-width: 1120px; margin: 0 auto; }
 
-.top { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; gap: 12px; min-height: 64px; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 10px calc(var(--step) * 4); gap: calc(var(--step) * 3); min-height: 64px; }
 .brand { font-family: var(--display); font-weight: 700; }
 .btn { display: inline-block; background: var(--accent); color: var(--card); text-decoration: none; font-weight: 600;
        padding: 14px 22px; border-radius: 999px; white-space: nowrap; }
@@ -31,24 +35,24 @@ section { padding: 44px 16px; max-width: 1120px; margin: 0 auto; }
 .logos { padding-top: 8px; padding-bottom: 24px; }
 .hero .sub strong { color: var(--ink); }
 .logo-row { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.logo-row li { border: 1px solid var(--line); border-radius: 10px; padding: 12px 6px; text-align: center;
+.logo-row li { border: 1px solid var(--line); border-radius: calc(var(--radius) - 4px); padding: 12px 6px; text-align: center;
                color: var(--muted); font-size: 14px; }
 
-.loop { list-style: none; padding: 0; counter-reset: step; display: grid; gap: 12px; }
-.loop li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px;
-           background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.loop { list-style: none; padding: 0; counter-reset: step; display: grid; gap: calc(var(--step) * 3); }
+.loop li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; gap: var(--step) calc(var(--step) * 3);
+           background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: calc(var(--step) * 4); }
 .loop li::before { content: counter(step); grid-row: span 2; width: 44px; height: 44px; border-radius: 50%;
                    background: var(--accent); color: var(--card); display: grid; place-items: center; font-weight: 700; }
 .loop span, .tile span { color: var(--muted); }
 
-.tiles { display: grid; gap: 12px; }
+.tiles { display: grid; gap: calc(var(--step) * 3); }
 .tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
         display: grid; gap: 6px; align-content: start; }
 .tile-dark { background: var(--ink); color: var(--paper); }
 .tile-dark span { color: var(--line); }
 
-.quotes { display: grid; gap: 12px; }
-.quotes figure { background: var(--card); border-left: 3px solid var(--accent); padding: 16px; border-radius: 6px; margin: 0; }
+.quotes { display: grid; gap: calc(var(--step) * 3); }
+.quotes figure { background: var(--card); border-left: 3px solid var(--accent); padding: 16px; border-radius: calc(var(--radius) - 8px); margin: 0; }
 .quotes figcaption { color: var(--muted); margin-top: 8px; font-size: 14px; }
 .note { color: var(--muted); font-size: 13px; margin-top: 10px; }
 
@@ -68,12 +72,12 @@ details p { color: var(--muted); margin-top: 8px; }
 
 .final { text-align: center; }
 .final-img { width: 160px; height: auto; border-radius: var(--radius); margin: 0 auto 18px; display: block; }
-.foot { padding: 28px 16px; color: var(--muted); font-size: 14px; text-align: center; }
+.foot { padding: calc(var(--step) * 7) calc(var(--step) * 4); color: var(--muted); font-size: 14px; text-align: center; }
 
 @media (min-width: 820px) {
   h1 { font-size: 54px; max-width: 16ch; }
   h2 { font-size: 36px; }
-  section { padding: 72px 32px; }
+  section { padding: calc(var(--step) * 18) calc(var(--step) * 8); }
   .top { padding: 14px 32px; max-width: 1120px; margin: 0 auto; }
   .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 8px 40px; align-items: center; }
   .hero h1, .hero .sub, .hero .btn { grid-column: 1; }

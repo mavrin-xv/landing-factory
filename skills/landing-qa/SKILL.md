@@ -8,11 +8,14 @@ description: Runs the checks a landing page build round needs before anyone sees
 Catch the broken things before the owner does. Scripts find the wiring faults; the slices make a
 person look at every part of the page at both widths.
 
+Paths: `scripts/`, `references/` and `templates/` in this file are inside this skill's folder (for example `~/.claude/skills/landing-qa/scripts/`). In a plugin install or a plain clone, `templates/` is at the repo root, two folders up. `docs/` stays in the cloned repo; it is not installed. Run commands from the owner's project folder with the skill's full script path; `index.html`, `facts.md` and the JSON files are the owner's copies there.
+
 ## Inputs
 
 - The site folder and the page file(s).
 - `gates.json` for this round (start from `templates/gates.json`): required counts, banned strings,
-  stylesheets, classes added this round.
+  stylesheets, classes added this round. The count in the template is the example page's; set
+  `"href=\"#offer\""` to the number of CTA links on this page.
 - The facts file and the clicked promise, for the copy and first-screen checks.
 
 ## Steps

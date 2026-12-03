@@ -1,5 +1,7 @@
 # Page jobs
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+
 Score a page against the job it has, not against a generic ideal. A waitlist page with no price is
 fine; a cold sales page with no price is not. Write the job at the top of `cro-scores.json`.
 

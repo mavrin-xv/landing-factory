@@ -1,0 +1,38 @@
+{
+  "_comment": "Example canon for landing-factory. These are the built-in defaults of the three scripts. Copy the file, change what your pages need, pass it with --config. Unknown keys are ignored, a missing key keeps its default. Method: docs/build-your-own-canon.md.",
+  "copy_lint": {
+    "_comment": "hype, urgency and promise are words or regex fragments, matched whole-word and case-insensitive. An empty list turns the check off.",
+    "hype": ["unlock\\w*", "unleash\\w*", "game[- ]?changer", "seamless\\w*", "revolutioni[sz]\\w*", "supercharge\\w*", "effortless\\w*", "cutting[- ]edge", "best[- ]in[- ]class", "world[- ]class", "next[- ]gen\\w*", "elevate\\w*", "transformative", "synerg\\w*", "state[- ]of[- ]the[- ]art", "in today's world"],
+    "urgency": ["only \\d+ (left|spots?|seats?)", "offer ends (today|tonight|soon)", "last chance", "hurry", "ends in \\d+", "limited time only", "before it'?s gone"],
+    "promise": ["guaranteed (results?|income|sales|traffic|views)", "passive income", "make \\$?\\d[\\d,.]*k? (a|per) (day|week|month)", "risk[- ]free income", "get rich"],
+    "generic_cta": ["submit", "learn more", "click here", "get started", "read more", "more", "go"],
+    "number_units": ["%", "k", "K", "x", "M", "min", "minutes", "hours", "days", "cups", "bags"],
+    "h1_max_words": 12,
+    "hero_sub_max_words": 20,
+    "promise_window_words": 80,
+    "max_cta_labels": 2,
+    "ban_dashes": true
+  },
+  "design_lint": {
+    "_comment": "A color counts as an accent when its saturation is above saturation_min and its lightness is between lightness_min and lightness_max. --accents on the command line beats max_accents.",
+    "max_accents": 2,
+    "max_fonts": 2,
+    "eyebrow_per_sections": 3,
+    "eyebrow_classes": ["eyebrow", "kicker", "overline", "pretitle"],
+    "visual_tags": ["img", "video", "svg", "picture", "canvas", "table", "ol", "figure", "iframe", "details"],
+    "visual_classes": ["diagram", "loop", "scheme", "mock", "chart", "logos?", "wall", "grid", "tiles?", "stat", "steps", "gallery", "media", "shot"],
+    "allow_pure_black": false,
+    "saturation_min": 0.35,
+    "lightness_min": 0.15,
+    "lightness_max": 0.85,
+    "first_screen_sections": 2
+  },
+  "cro_score": {
+    "_comment": "weights replaces the whole table; every dimension in it must be in the scores file. --weights on the command line is merged on top. grades maps a letter to its minimum total; below the lowest is F.",
+    "weights": {"headline": 18, "cta": 15, "above_fold": 12, "message_match": 12, "proof": 10, "persuasion": 8, "copy": 8, "objections": 5, "trust": 5, "form": 4, "mobile": 2, "speed": 1},
+    "gate": ["headline", "above_fold", "cta", "message_match", "proof"],
+    "gate_share": 0.6,
+    "grades": {"A": 85, "B": 75, "C": 65, "D": 50},
+    "stage": {"headline": "2 headline", "message_match": "2 headline", "above_fold": "3 section choice", "persuasion": "3 section choice", "objections": "3 section choice", "proof": "4 proof placement", "trust": "4 proof placement", "cta": "5 friction", "form": "5 friction", "copy": "6 polish", "mobile": "6 polish", "speed": "6 polish"}
+  }
+}

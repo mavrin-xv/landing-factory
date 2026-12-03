@@ -9,6 +9,8 @@ Turn "make it like this page, but for my product" into a page that passes the ch
 reviewer would make, in rounds the owner can follow. This skill is the loop; the six other skills
 do one step each.
 
+Paths: `scripts/`, `references/` and `templates/` in this file are inside this skill's folder (for example `~/.claude/skills/landing-factory/scripts/`). In a plugin install or a plain clone, `templates/` is at the repo root, two folders up. `docs/` stays in the cloned repo; it is not installed. Run commands from the owner's project folder with the skill's full script path; `index.html`, `facts.md` and the JSON files are the owner's copies there.
+
 ## Inputs
 
 - A reference URL (or a saved page), and what the owner likes about it.
@@ -29,6 +31,9 @@ do one step each.
 4. **Write the architecture** from `templates/architecture.md`: the page job, the design read line,
    one job per section in skeptic order (`references/skeleton.md`), the heading skeleton, the friction
    budget, what was cut and why. Show it to the owner before building if anything in it is a guess.
+   The skeleton, the lint limits, the palette and the CRO weights are a shipped example. If the project
+   has a `canon.json` or `theme.json`, pass them to the scripts (`--config`, `--theme`); to build them,
+   see `docs/build-your-own-canon.md` in the cloned pack repo.
 5. **Write the copy** with the landing-copy skill. Run `copy_lint.py` and score it with the copy gate.
 6. **Build** with the landing-design skill: tokens first, 390 first, one visual per section. Start
    from `templates/page/index.html` and `templates/page/css/site.css`. Fill visuals from the asset

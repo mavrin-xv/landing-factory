@@ -1,5 +1,7 @@
 # Design canon
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo. The limits `design_lint.py` enforces and the palette are slots: `templates/canon.example.json` (`--config`) and `templates/theme.example.json` (`--theme`).
+
 Rules for a landing page that does not look generated. Parts of sections 1, 3 and 6 are adapted from
 taste-skill by Leonxlnx (https://github.com/Leonxlnx/taste-skill, MIT; license text in
 THIRD_PARTY_NOTICES.md at the repo root). The rest comes from build rounds on real projects.

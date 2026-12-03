@@ -1,5 +1,7 @@
 # The default skeleton
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+
 A starting order for a one-offer landing page for cold traffic. It follows the questions a skeptical
 visitor asks, in the order they ask them. Change it when the page job says so (see
 `../cro-audit/references/page-jobs.md`), and write the reason in `architecture.md`.

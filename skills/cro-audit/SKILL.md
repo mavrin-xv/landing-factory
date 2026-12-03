@@ -8,6 +8,8 @@ description: Audits a landing page for conversion against the job it has (cold s
 Find what stops a visitor from acting, in the order worth fixing. The score is a structured review,
 not a prediction; its value is the fix order.
 
+Paths: `scripts/`, `references/` and `templates/` in this file are inside this skill's folder (for example `~/.claude/skills/cro-audit/scripts/`). In a plugin install or a plain clone, `templates/` is at the repo root, two folders up. `docs/` stays in the cloned repo; it is not installed. Run commands from the owner's project folder with the skill's full script path; `index.html`, `facts.md` and the JSON files are the owner's copies there.
+
 ## Inputs
 
 - The page (URL or file) and its screenshots at 390 and 1440 (landing-qa's `shot.py`).
@@ -24,6 +26,9 @@ not a prediction; its value is the fix order.
    score under 8: the block, what is wrong.
 4. **Total it.** `python3 scripts/cro_score.py cro-scores.json`. It applies the weights, the first-screen
    hard gate (under 60% of the first five dimensions is BLOCK), the grade, and the ordered fix list.
+   The weights, the gate and the grade lines are a shipped example: `--config canon.json` (start from
+   `templates/canon.example.json`) replaces them. How to set your own from pages with known results:
+   see `docs/build-your-own-canon.md` in the cloned pack repo.
 5. **Write the fixes** in three groups: quick wins, high impact, test ideas. Each names the
    dimension, the block, the exact change and, for copy, two alternative lines.
 6. **Hand back** to the build loop (landing-factory) or to the owner as a TEARDOWN report.

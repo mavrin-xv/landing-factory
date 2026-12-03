@@ -1,0 +1,14 @@
+{
+  "_comment": "Example theme for landing-factory: the same values as the :root block of templates/page/css/site.css. Each key is a CSS custom property without the two dashes. Change the values, then run skills/landing-design/scripts/apply_theme.py theme.json css/site.css. Method: docs/build-your-own-canon.md.",
+  "ink": "#1f1a17",
+  "paper": "#f7f3ee",
+  "card": "#fffdf9",
+  "muted": "#6b625b",
+  "line": "#e4ddd4",
+  "accent": "#b4532a",
+  "radius": "14px",
+  "display": "Georgia, \"Times New Roman\", serif",
+  "text": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "base": "1rem",
+  "step": "4px"
+}

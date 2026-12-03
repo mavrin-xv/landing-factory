@@ -8,6 +8,8 @@ description: Designs and builds the HTML and CSS of a landing page that does not
 Build the page so it looks made for this offer. The canon lists the defaults that make a page read
 as generated and what to do instead; the lint catches the ones a script can see.
 
+Paths: `scripts/`, `references/` and `templates/` in this file are inside this skill's folder (for example `~/.claude/skills/landing-design/scripts/`). In a plugin install or a plain clone, `templates/` is at the repo root, two folders up. `docs/` stays in the cloned repo; it is not installed. Run commands from the owner's project folder with the skill's full script path; `index.html`, `facts.md` and the JSON files are the owner's copies there.
+
 ## Inputs
 
 - `architecture.md` with the page job, the sections and the visual each one carries.
@@ -22,7 +24,11 @@ as generated and what to do instead; the lint catches the ones a script can see.
    for <audience>, with a <feel> language, leaning toward <type, color roles, motion>". Ask the owner
    one question only if the brief points two ways. Canon: `references/design-canon.md`.
 2. **Set the tokens** as CSS variables: off-black ink, paper, one accent, muted, line, radius, two font
-   families at most. Start from `templates/page/css/site.css`.
+   families at most. Start from `templates/page/css/site.css`. With a theme file (start from
+   `templates/theme.example.json`): `python3 scripts/apply_theme.py theme.json css/site.css`, then lint
+   with `--theme theme.json`. The shipped palette, the limits in `design_lint.py` and the canon are an
+   example; `--config canon.json` overrides the limits. To build your own, see
+   `docs/build-your-own-canon.md` in the cloned pack repo.
 3. **Build the 390 layout first.** Base CSS is mobile. Every section gets a visual: product image,
    numbered loop, table, tiles, stat, accordion.
 4. **Add desktop at `min-width: 820px`.** Count the items in each grid before designing it; no empty

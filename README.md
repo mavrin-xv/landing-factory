@@ -10,13 +10,22 @@
 
 ```bash
 git clone https://github.com/mavrin-xv/landing-factory && cd landing-factory
-./install.sh                 # skills into ~/.claude/skills (or --project for this project only)
+./install.sh                 # skills into ~/.claude/skills; for one project, run from that project's folder:
+#   bash /path/to/landing-factory/install.sh --project
 pip install playwright pillow && python3 -m playwright install chromium   # for screenshots
 ```
 
 <!-- install-notes:start -->
-Other ways in: as a Claude Code plugin, run `/plugin marketplace add mavrin-xv/landing-factory` and then `/plugin install landing-factory@landing-factory`. For Codex or another agent that reads `SKILL.md`, copy the folders under `skills/` into its skills directory. On Windows, run `install.sh` from Git Bash or WSL and type `py -3` where these docs say `python3`.
+Other ways in: as a Claude Code plugin, run `/plugin marketplace add mavrin-xv/landing-factory` and then `/plugin install landing-factory@landing-factory`. For Codex or another agent that reads `SKILL.md`, run `install.sh --project` and copy the folders it writes to `.claude/skills/` into that agent's skills directory; they carry the `templates/` each skill reads. On Windows, run `install.sh` from Git Bash or WSL and type `py -3` where these docs say `python3` (also for Playwright: `py -3 -m pip install playwright pillow`, then `py -3 -m playwright install chromium`).
 <!-- install-notes:end -->
+
+## For agents: start here
+
+1. Install from the owner's project folder: `bash <path-to-this-clone>/install.sh --project`. Codex and other agents read `.claude/skills/<skill>/SKILL.md` as plain files, or copy those folders to their own skills directory (for Codex, `~/.codex/skills/`). On Windows use Git Bash and `py -3`. Keep the clone: `docs/` is not installed. Playwright is needed for screenshots only; without it, say so and use `first_screen.py --static`.
+2. Read `landing-factory/SKILL.md` first; it calls `reference-recon`, `landing-copy`, `landing-design`, `landing-qa`, `first-screen-check` and `cro-audit` in that order. Read `landing-factory/references/lessons.md` before round 1.
+3. Ask the owner every blank line of `templates/brief-checklist.md`: product, buyer, price, what is in the box, refund terms, traffic source, the promise they clicked word for word, the reference URL, proof they can show, brand colors and language. Never guess price, proof or refund terms.
+4. Fill, next to the page: `brief.md` from `templates/brief-checklist.md`, `facts.md` from `templates/facts.md`, `architecture.md`, and `gates.json` with this page's CTA count (the shipped count is the example's). The palette, word lists and weights are defaults from an invented coffee roaster: copy `templates/theme.example.json` and `templates/canon.example.json` as `theme.json` and `canon.json`, pass them with `--theme` and `--config`, and fill them with [docs/build-your-own-canon.md](docs/build-your-own-canon.md).
+5. Proof it works: `python3 skills/first-screen-check/scripts/first_screen.py examples/northwind-roasters/site/index.html --promise "fresh-roasted coffee at your door" --static` from the clone prints the seven checks. Then run `copy_lint.py`, `design_lint.py` and `gates.py` on the owner's page until each prints all green.
 
 ## What it solves
 
@@ -96,6 +105,10 @@ Every input and every script output of both rounds sits in `examples/northwind-r
 
 Details: [docs/architecture.md](docs/architecture.md) and [docs/rubrics.md](docs/rubrics.md).
 
+## Make it yours
+
+The palette, the banned word lists, the section order and the CRO weights that ship here are one worked example, not a standard. The look lives in a theme file, the lint limits and weights in a canon file, and both are read by the scripts, so for those you change JSON, not code. The section order stays in `skeleton.md` and the page template, and heading sizes stay in `site.css`. [docs/build-your-own-canon.md](docs/build-your-own-canon.md) shows how to fill them from your own pages: tokens from 2 or 3 pages you like, your banned list, your section order, your weights.
+
 ## Configure
 
 | What | Where |
@@ -106,7 +119,9 @@ Details: [docs/architecture.md](docs/architecture.md) and [docs/rubrics.md](docs
 | CTA counts, banned strings, stylesheets, new classes per round | `gates.json`, from `templates/gates.json` |
 | Copy and CRO scores | `copy-scores.json` and `cro-scores.json` from `templates/` |
 | Your own CRO weights | `cro_score.py --weights my-weights.json` |
+| Lint limits, word lists, weights, gate and grades | `--config canon.json` on `copy_lint.py`, `design_lint.py` and `cro_score.py`; start from `templates/canon.example.json` |
 | Page skeleton and tokens | `templates/page/index.html`, `templates/page/css/site.css` |
+| Theme (colors, fonts, radius, base size, spacing step) | `templates/theme.example.json`; `recon_theme.py` drafts one from recon files, `apply_theme.py` writes it into `site.css`, `design_lint.py --theme` checks it |
 
 ## Honest limits
 
@@ -115,6 +130,7 @@ Details: [docs/architecture.md](docs/architecture.md) and [docs/rubrics.md](docs
 - The lints catch what a script can see (dashes, hype, unsourced numbers, pure black, text-only sections, CTA wiring). Taste, photo quality and whether a quote is real still need a person.
 - Screenshots use headless Chromium only. Safari and real phones can differ; check one real device before paid traffic.
 - Recon reads the rendered DOM. Pages behind logins, heavy bot protection or canvas-only layouts give thin results.
+- The word lists are English. On a page in another language, `copy_lint.py` does not see hype words until you add yours to `canon.json`, and `first_screen.py` does not find proof such as "4,9 em 310 avaliações"; judge proof by hand. See the voice recipe in [docs/build-your-own-canon.md](docs/build-your-own-canon.md).
 - Every image in the example is a labelled placeholder, and the example quotes are marked as invented on the page.
 
 ## Credits

@@ -1,5 +1,7 @@
 # CRO rubric
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo. The weights, gate and grade lines `cro_score.py` uses are a slot: `templates/canon.example.json` (`--config`); the table below shows the defaults.
+
 Twelve dimensions, each scored 0 to 10 by a reviewer, weighted to 100 points by
 `scripts/cro_score.py`. The weights are a starting rubric that puts the first screen first; they
 are not measured conversion effects. Pass `--weights` with your own when your tests say otherwise.
